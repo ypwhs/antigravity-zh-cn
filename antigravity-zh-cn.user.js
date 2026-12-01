@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Antigravity 界面汉化
 // @namespace    https://antigravity.google.com/
-// @version      1.4.3
+// @version      1.4.4
 // @description  将 Antigravity 网页端（含远程控制 iframe）界面即时翻译为简体中文，纯本地词典无网络请求
 // @homepageURL  https://github.com/ypwhs/antigravity-zh-cn
 // @supportURL   https://github.com/ypwhs/antigravity-zh-cn/issues
@@ -412,9 +412,9 @@
         'enable ai credit overages': '开启 AI 额度超额使用',
         "when toggled on, antigravity will use your ai credits to fulfill model requests once you're out of model quota. antigravity will always use your model quota first before using ai credits.": '开启后，模型配额用完时将使用 AI 额度继续响应请求。系统始终优先消耗模型配额。',
         'enable overages': '开启超额使用',
-        'orchestrator settings': 'Orchestrator（编排者）设置',
-        'choose the models orchestrator uses. a larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.': '选择 Orchestrator（编排者）使用的模型。用更强的规划模型搭配更快的执行模型，可用更少 token 获得高质量结果。',
-        'orchestrator model': 'Orchestrator（编排者）模型',
+        'orchestrator settings': '主控（Orchestrator）设置',
+        'choose the models orchestrator uses. a larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.': '选择主控（Orchestrator）使用的模型。用更强的规划模型搭配更快的执行模型，可用更少 token 获得高质量结果。',
+        'orchestrator model': '主控模型（Orchestrator）',
         'plans the work, makes design decisions, and reviews the result. pick a top-tier model. you can also pick one per conversation from the orchestrator row in the model menu.': '负责制定方案、做设计决策和审查结果，建议选择高阶模型。也可在模型菜单的 Orchestrator 栏按对话单独切换。',
         'executor model': '执行模型（Executor）',
         'carries out the plan: searches, edits, builds, and tests. pick a faster, cheaper model.': '负责按方案搜索、编辑、构建和测试，建议选择更快、更省成本的模型。',
@@ -785,7 +785,7 @@
         'github policies': 'GitHub 策略',
 
         // 双语概念与补充词条（v1.4.3）
-        'orchestrator': 'Orchestrator（编排者）',
+        'orchestrator': '主控（Orchestrator）',
         'google account': 'Google 账户',
         'google membership': 'Google 会员',
         'antigravity starter quota': 'Antigravity 基础配额',
@@ -882,7 +882,7 @@
         'interview me to align on a plan.': '通过问答对齐方案细节。',
         'invoke a browser agent for web tasks.': '调用浏览器智能体执行网页任务。',
         'invoke a team of agents to autonomously tackle large projects.': '调用多智能体协作团队处理大型项目。',
-        'invoke the boost multi-agent orchestrator for complex tasks.': '调用 Boost 多智能体编排模式处理复杂任务。',
+        'invoke the boost multi-agent orchestrator for complex tasks.': '调用 Boost 多智能体协作模式处理复杂任务。',
         'plan carefully before executing a task.': '执行任务前先制定详细计划。',
         'reflect on recent successes or corrections to capture reusable skills or rules.': '总结近期的成功经验或纠正记录，沉淀为可复用的技能或规则。',
         'run an instruction on a recurring schedule or as a one-time timer.': '按定时计划循环执行或定时执行一次指令。',
