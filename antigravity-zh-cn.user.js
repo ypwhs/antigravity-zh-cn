@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Antigravity 界面汉化
 // @namespace    https://antigravity.google.com/
-// @version      1.6.0
+// @version      1.6.1
 // @description  将 Antigravity 网页端（含远程控制 iframe）界面即时翻译为简体中文，纯本地词典无网络请求
 // @homepageURL  https://github.com/ypwhs/antigravity-zh-cn
 // @supportURL   https://github.com/ypwhs/antigravity-zh-cn/issues
@@ -633,7 +633,6 @@
         'rename': '重命名',
         'add': '添加',
         'create': '创建',
-        'new': '新',
         'update': '更新',
         'refresh': '刷新',
         'reload': '重新加载',
@@ -2547,13 +2546,6 @@
         'for your hardest, long-horizon tasks': '适合最复杂、需要长时间连续处理的任务',
         'for most deep reasoning and complex problems': '适合大多数深度推理和复杂问题',
         'for speed and efficiency in execution tasks': '适合追求速度与效率的执行类任务',
-        'low': '低',
-        'medium': '中',
-        'high': '高',
-        'extra high': '极高',
-        'extra': '极高',
-        'minimal': '极低',
-        'max': '最高',
         'abandoned': '已放弃',
         'aborted': '已中止',
         'accept': '接受',
@@ -3546,20 +3538,15 @@
         return action.trim();
     }
 
-    const EFFORT_DICT = {
-        minimal: '极低',
-        low: '低',
-        medium: '中',
-        high: '高',
-        'extra high': '极高',
-        extra: '极高',
-        max: '最高'
+    const EFFORT_SUBMENU_DICT = {
+        minimal: '极低（Minimal）',
+        low: '低（Low）',
+        medium: '中（Medium）',
+        high: '高（High）',
+        'extra high': '极高（Extra High）',
+        extra: '极高（Extra）',
+        max: '最高（Max）'
     };
-
-    function translateEffortName(effort) {
-        const key = normalizeKey(effort).toLowerCase();
-        return Object.prototype.hasOwnProperty.call(EFFORT_DICT, key) ? EFFORT_DICT[key] : effort.trim();
-    }
 
     function translateDuration(text) {
         return text
@@ -4609,14 +4596,6 @@
             replace: (match, target) => `正在创建 ${translateActionName(target)}...`
         },
         {
-            pattern: /^((?:Gemini|Claude|GPT|o\d)[^()]*?)\s+(Minimal|Low|Medium|High|Extra High|Extra|Max)$/i,
-            replace: (match, model, effort) => `${model} ${translateEffortName(effort)}`
-        },
-        {
-            pattern: /^((?:Gemini|Claude|GPT|o\d)[^()]*?)\s*\((Minimal|Low|Medium|High|Extra High|Extra|Max)(?:\s+thinking)?\)$/i,
-            replace: (match, model, effort) => `${model}（${translateEffortName(effort)}）`
-        },
-        {
             pattern: /^(\d+)\s+MCP servers? failed to start$/i,
             replace: (match, n) => `${n} 个 MCP 服务器启动失败`
         },
@@ -4790,16 +4769,25 @@
     }
 
     function lookupContextualTranslation(parent, normalized) {
-        if (normalized === 'New' && parent && typeof parent.closest === 'function') {
-            if (parent.closest('[data-testid="sidecar-new-button"]')) {
-                return '新建';
-            }
-            const btn = parent.closest('button');
-            if (btn && !parent.closest('[data-tooltip-id], [data-testid="customization-new-badge"], .rounded-full, [role="menuitem"]')) {
-                const btnText = normalizeKey(btn.textContent || '');
-                if (btnText === 'New' || btnText === '新建') {
+        if (normalized === 'New') {
+            if (parent && typeof parent.closest === 'function') {
+                if (parent.closest('[data-testid="sidecar-new-button"]')) {
                     return '新建';
                 }
+                const btn = parent.closest('button');
+                if (btn && !parent.closest('[data-tooltip-id], [data-testid="customization-new-badge"], .rounded-full, [role="menuitem"]')) {
+                    const btnText = normalizeKey(btn.textContent || '');
+                    if (btnText === 'New' || btnText === '新建') {
+                        return '新建';
+                    }
+                }
+            }
+            return null;
+        }
+        if (parent && typeof parent.closest === 'function' && parent.closest('[data-testid="model-selector-effort-option"]')) {
+            const key = normalized.toLowerCase();
+            if (Object.prototype.hasOwnProperty.call(EFFORT_SUBMENU_DICT, key)) {
+                return EFFORT_SUBMENU_DICT[key];
             }
         }
         return lookupTranslation(normalized);
