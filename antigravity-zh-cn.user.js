@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Antigravity 界面汉化
 // @namespace    https://antigravity.google.com/
-// @version      1.4.1
+// @version      1.4.2
 // @description  将 Antigravity 网页端（含远程控制 iframe）界面即时翻译为简体中文，纯本地词典无网络请求
 // @homepageURL  https://github.com/ypwhs/antigravity-zh-cn
 // @supportURL   https://github.com/ypwhs/antigravity-zh-cn/issues
@@ -1461,8 +1461,8 @@
         toggleButton.style.display = state.showFloatingButton ? 'flex' : 'none';
         toggleButton.textContent = state.enabled ? '中' : 'EN';
         toggleButton.title = state.enabled
-            ? '当前：中文界面（点击或按 Alt+T 切换英文）'
-            : '当前：英文原文（点击或按 Alt+T 切换中文）';
+            ? '当前：中文界面（点击切换英文）'
+            : '当前：英文原文（点击切换中文）';
         toggleButton.style.background = state.enabled ? '#1a73e8' : '#3c4043';
     }
 
@@ -1558,7 +1558,7 @@
         if (!IS_TOP_WINDOW) {
             return;
         }
-        GM_registerMenuCommand('切换界面翻译（中 / 英） [Alt+T]', toggleTranslationEnabled);
+        GM_registerMenuCommand('切换界面翻译（中 / 英）', toggleTranslationEnabled);
         GM_registerMenuCommand('显示/隐藏 右下角切换按钮', toggleFloatingButton);
         GM_registerMenuCommand('导出未命中本地词典词条（含子框架）', exportMissedTerms);
     }
@@ -1626,23 +1626,6 @@
         window.addEventListener('popstate', runFullScan);
     }
 
-    function hookShortcut() {
-        window.addEventListener('keydown', (event) => {
-            if (event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.key.toLowerCase() === 't') {
-                const active = document.activeElement;
-                const isInput = active && (
-                    active.tagName === 'INPUT' ||
-                    active.tagName === 'TEXTAREA' ||
-                    active.isContentEditable
-                );
-                if (!isInput) {
-                    event.preventDefault();
-                    toggleTranslationEnabled();
-                }
-            }
-        });
-    }
-
     function onDomReady() {
         createFloatingButton();
         runFullScan();
@@ -1652,7 +1635,6 @@
         registerMenuCommands();
         syncCrossFrameState();
         hookHistoryNavigation();
-        hookShortcut();
         observeRoot(document.documentElement || document);
 
         if (document.readyState === 'loading') {
