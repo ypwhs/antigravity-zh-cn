@@ -11,17 +11,25 @@
 
 ## 修改前后对比
 
-### 本地权限菜单
+以下 3 组对比图均在同一浏览器视口下通过 `Alt + T` 实时切换截取，裁剪尺寸一致（`1218×1198`）。
+
+### 通用设置
 
 | 修改前 | 修改后 |
 | --- | --- |
-| ![权限菜单修改前](docs/images/permissions-before.png) | ![权限菜单修改后](docs/images/permissions-after.png) |
+| ![通用设置修改前](docs/images/general-before.png) | ![通用设置修改后](docs/images/general-after.png) |
 
 ### 模型与用量设置
 
 | 修改前 | 修改后 |
 | --- | --- |
 | ![模型设置修改前](docs/images/models-before.png) | ![模型设置修改后](docs/images/models-after.png) |
+
+### 快捷键设置
+
+| 修改前 | 修改后 |
+| --- | --- |
+| ![快捷键设置修改前](docs/images/shortcuts-before.png) | ![快捷键设置修改后](docs/images/shortcuts-after.png) |
 
 ## 安装与使用
 
