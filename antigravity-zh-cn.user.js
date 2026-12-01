@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Antigravity 界面汉化
 // @namespace    https://antigravity.google.com/
-// @version      1.4.2
+// @version      1.4.3
 // @description  将 Antigravity 网页端（含远程控制 iframe）界面即时翻译为简体中文，纯本地词典无网络请求
 // @homepageURL  https://github.com/ypwhs/antigravity-zh-cn
 // @supportURL   https://github.com/ypwhs/antigravity-zh-cn/issues
@@ -305,13 +305,13 @@
         'configure global allowed and denied resource permissions.': '配置全局允许和禁止的资源权限。',
         'permission preset': '权限预设',
         'controls the actions the agent can take.': '控制智能体可执行的操作范围。',
-        'request review': '逐项确认',
+        'request review': '逐项确认（Request Review）',
         'every command requires approval.': '每条命令都需要手动批准。',
         'default': '默认',
         'ask before sensitive operations.': '敏感操作前询问确认。',
-        'auto': '自动',
+        'auto': '自动（Auto）',
         'automatically decide if commands run.': '自动判断命令是否直接运行。',
-        'turbo': '极速',
+        'turbo': '极速（Turbo）',
         'run all commands without restrictions.': '无限制直接运行所有命令。',
         'tool permissions': '工具权限',
         'modify permissions for file, terminal, and mcp tools.': '修改文件、终端和 MCP 工具的权限。',
@@ -412,11 +412,11 @@
         'enable ai credit overages': '开启 AI 额度超额使用',
         "when toggled on, antigravity will use your ai credits to fulfill model requests once you're out of model quota. antigravity will always use your model quota first before using ai credits.": '开启后，模型配额用完时将使用 AI 额度继续响应请求。系统始终优先消耗模型配额。',
         'enable overages': '开启超额使用',
-        'orchestrator settings': 'Orchestrator 设置',
-        'choose the models orchestrator uses. a larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.': '选择 Orchestrator 使用的模型。用更强的规划模型搭配更快的执行模型，可用更少 token 获得高质量结果。',
-        'orchestrator model': 'Orchestrator 模型',
+        'orchestrator settings': 'Orchestrator（编排者）设置',
+        'choose the models orchestrator uses. a larger, smarter orchestrator model with a faster, cheaper executor gives high quality for fewer tokens.': '选择 Orchestrator（编排者）使用的模型。用更强的规划模型搭配更快的执行模型，可用更少 token 获得高质量结果。',
+        'orchestrator model': 'Orchestrator（编排者）模型',
         'plans the work, makes design decisions, and reviews the result. pick a top-tier model. you can also pick one per conversation from the orchestrator row in the model menu.': '负责制定方案、做设计决策和审查结果，建议选择高阶模型。也可在模型菜单的 Orchestrator 栏按对话单独切换。',
-        'executor model': '执行模型',
+        'executor model': '执行模型（Executor）',
         'carries out the plan: searches, edits, builds, and tests. pick a faster, cheaper model.': '负责按方案搜索、编辑、构建和测试，建议选择更快、更省成本的模型。',
         'gemini models': 'Gemini 模型',
         'claude and gpt models': 'Claude 与 GPT 模型',
@@ -602,8 +602,8 @@
         'add mcp server': '添加 MCP 服务',
         'add mcp servers': '添加 MCP 服务',
         'search mcp servers by name': '按名称搜索 MCP 服务',
-        'manage hooks': '管理 Hooks',
-        'hooks': 'Hooks',
+        'manage hooks': '管理钩子（Hooks）',
+        'hooks': '钩子（Hooks）',
         'custom agents': '自定义智能体',
         'default customizations': '默认配置',
         'customize global skills': '自定义全局技能',
@@ -728,7 +728,7 @@
         'chat': '对话',
         'conversation steps': '对话步骤',
         'choose how much detail is shown during a conversation.': '选择对话过程中显示的详细程度。',
-        'verbose': '详细',
+        'verbose': '详细（Verbose）',
         'volume': '音量',
 
         // 浏览器设置
@@ -768,7 +768,7 @@
         'permissions cannot be changed while the agent is running': '智能体运行期间无法修改权限',
         'this conversation': '当前对话',
         'configure what the agent can do in local and remote conversations.': '配置智能体在本地和远程对话中的操作权限。',
-        'configure hooks that run on agent lifecycle events.': '配置在智能体生命周期事件中运行的 Hooks。',
+        'configure hooks that run on agent lifecycle events.': '配置在智能体生命周期事件中运行的钩子（Hooks）。',
         'configure global network secrets and environment variables for your remote environments.': '为远程环境配置全局网络密钥和环境变量。',
         'configure global network secrets for your remote environments.': '为远程环境配置全局网络密钥。',
         'environment variables': '环境变量',
@@ -782,7 +782,112 @@
         'select your license': '选择许可证',
         'organization allowed domains (read-only)': '组织允许的域名（只读）',
         'github personal access token': 'GitHub 个人访问令牌',
-        'github policies': 'GitHub 策略'
+        'github policies': 'GitHub 策略',
+
+        // 双语概念与补充词条（v1.4.3）
+        'orchestrator': 'Orchestrator（编排者）',
+        'google account': 'Google 账户',
+        'google membership': 'Google 会员',
+        'antigravity starter quota': 'Antigravity 基础配额',
+        'remote control instances': '远程控制实例',
+        'remote conversations': '远程对话',
+        'browse and enable plugins from the build with google catalog.': '从 Build With Google 目录浏览并启用插件。',
+        'ask a quick question without interrupting the main conversation.': '在不打断主对话的情况下快速提问。',
+
+        // 外观与配色
+        'default dark': '默认深色',
+        'default light': '默认浅色',
+        'accent': '强调色',
+        'accent color picker': '强调色选择器',
+        'background': '背景色',
+        'background color picker': '背景色选择器',
+        'foreground': '前景色',
+        'foreground color picker': '前景色选择器',
+        'customize': '自定义',
+        'preset': '预设',
+        'strong': '高对比度',
+        'code preview': '代码预览',
+
+        // 反馈弹窗、账号说明与帮助
+        'feedback type': '反馈类型',
+        'bug report': '问题反馈',
+        'feature request': '功能建议',
+        'general feedback': '一般反馈',
+        'remote control issue': '远程控制问题',
+        'auth and billing': '账号与账单',
+        'description': '详细描述',
+        'actual behavior': '实际表现',
+        'expected behavior': '预期表现',
+        'steps to reproduce': '复现步骤',
+        'steps to reproduce the issue': '请描述复现该问题的步骤',
+        'any error messages': '相关报错信息',
+        'any relevant information': '其他相关信息',
+        'attach antigravity server logs': '附带 Antigravity 服务日志',
+        'attach a screenshot (optional)': '附带截图（可选）',
+        'legal help': '法律帮助',
+        'see our': '查看',
+        'troubleshooting guide': '故障排查指南',
+        'for more help.': '获取更多帮助。',
+        'visit': '访问',
+        'to ask for content changes for legal reasons.': '以提交法律相关的内容变更请求。',
+        'receive product updates, tips, and promotions from google antigravity via email.': '通过电子邮件接收 Google Antigravity 的产品更新、使用技巧和活动通知。',
+        'when toggled on, antigravity collects usage data to help google enhance performance and features.': '开启后，Antigravity 会收集使用数据，帮助 Google 改进性能和功能。',
+        'email': '邮箱',
+        'author': '作者',
+        'release': '版本',
+
+        // 对话状态、报错、加载与操作
+        'agent working': '智能体处理中',
+        'agent terminated due to error': '智能体因错误终止',
+        'agent execution terminated due to error.': '智能体执行因错误终止。',
+        'you can prompt the model to try again or start a new conversation if the error persists.': '你可以让模型重试；如果错误持续出现，请新建对话。',
+        'error id:': '错误 ID：',
+        'copy debug info': '复制调试信息',
+        'compacting': '压缩上下文中',
+        'exploring': '检索中',
+        'explored': '已检索',
+        'ran': '已执行',
+        'ran commands, edited file': '执行了命令并编辑了文件',
+        'not started': '未开始',
+        'loading instances...': '正在加载实例...',
+        'loading older messages...': '正在加载更早的消息...',
+        'loading token usage...': '正在加载 token 用量...',
+        'loading workspace customizations...': '正在加载工作区自定义配置...',
+        'no token data available.': '暂无 token 用量数据。',
+        'scroll to bottom': '滚动到底部',
+        'expand message': '展开消息',
+        'edit title': '编辑标题',
+        'pin': '固定',
+        'pinned actions': '固定操作',
+        'quote': '引用',
+        'mentions': '提及',
+        'branch': '分支',
+        'record audio': '录制语音',
+        'upload to agent': '上传给智能体',
+        'table options': '表格选项',
+        'media actions': '媒体操作',
+        'copy image': '复制图片',
+        'download image': '下载图片',
+        'close (esc)': '关闭 (Esc)',
+        'cancel (ctrl+d)': '取消 (Ctrl+D)',
+        'reset zoom (0)': '重置缩放 (0)',
+        'zoom in (+)': '放大 (+)',
+        'zoom out (-)': '缩小 (-)',
+        'zoom 100%, reset to fit': '缩放 100%，适应窗口',
+        '(opens in a new tab)': '（在新标签页打开）',
+
+        // 内置斜杠命令说明
+        'compact the conversation now (summarize history to free up the context window).': '立即压缩当前对话（总结历史记录以释放上下文窗口）。',
+        'compact the current conversation into a handoff document for another agent to pick up.': '将当前对话整理为交接文档，便于其他智能体继续处理。',
+        'interview me to align on a plan.': '通过问答对齐方案细节。',
+        'invoke a browser agent for web tasks.': '调用浏览器智能体执行网页任务。',
+        'invoke a team of agents to autonomously tackle large projects.': '调用多智能体协作团队处理大型项目。',
+        'invoke the boost multi-agent orchestrator for complex tasks.': '调用 Boost 多智能体编排模式处理复杂任务。',
+        'plan carefully before executing a task.': '执行任务前先制定详细计划。',
+        'reflect on recent successes or corrections to capture reusable skills or rules.': '总结近期的成功经验或纠正记录，沉淀为可复用的技能或规则。',
+        'run an instruction on a recurring schedule or as a one-time timer.': '按定时计划循环执行或定时执行一次指令。',
+        'run until the specified goal is completely finished.': '持续运行直至彻底完成指定目标。',
+        'teach the user a new skill or concept, within this workspace.': '在当前工作区中讲解新技能或概念。'
     };
 
     const ACTION_DICT = Object.assign({}, EXACT_DICT);
@@ -1069,6 +1174,74 @@
         {
             pattern: /^(\d+) archived conversations?$/i,
             replace: (match, archived) => `${archived} 个已归档对话`
+        },
+        {
+            pattern: /^Plan,\s*(\d+)\s+of\s+(\d+)\s+steps?\s+done$/i,
+            replace: (match, done, total) => `计划：已完成 ${done} / ${total} 步`
+        },
+        {
+            pattern: /^Still thinking,\s*(\d+)\s+seconds?$/i,
+            replace: (match, sec) => `仍在思考（已耗时 ${sec} 秒）`
+        },
+        {
+            pattern: /^Thinking for (\d+)m\s*(\d+)s$/i,
+            replace: (match, m, s) => `思考耗时 ${m} 分 ${s} 秒`
+        },
+        {
+            pattern: /^Thinking for (\d+)s$/i,
+            replace: (match, s) => `思考耗时 ${s} 秒`
+        },
+        {
+            pattern: /^Thinking for (\d+)m$/i,
+            replace: (match, m) => `思考耗时 ${m} 分钟`
+        },
+        {
+            pattern: /^Load older messages,\s*showing (\d+) of (\d+)$/i,
+            replace: (match, shown, total) => `加载更早的消息（已显示 ${shown} / ${total} 条）`
+        },
+        {
+            pattern: /^Agent permissions preset:\s*(.+?),\s*Permissions cannot be changed while the agent is running$/i,
+            replace: (match, preset) => `智能体权限预设：${translateActionName(preset)}（运行期间无法修改权限）`
+        },
+        {
+            pattern: /^Message from (.+?)\s*\(([^)]+)\)$/i,
+            replace: (match, sender, role) => `来自 ${sender}（${role}）的消息`
+        },
+        {
+            pattern: /^Mcp Tools:\s*([\d,]+)\s+tokens$/i,
+            replace: (match, count) => `MCP 工具：${count} tokens`
+        },
+        {
+            pattern: /^Skills:\s*([\d,]+)\s+tokens$/i,
+            replace: (match, count) => `技能：${count} tokens`
+        },
+        {
+            pattern: /^Rules:\s*([\d,]+)\s+tokens$/i,
+            replace: (match, count) => `规则：${count} tokens`
+        },
+        {
+            pattern: /^Reading\s+(.+)$/i,
+            replace: (match, target) => `正在读取 ${target}`
+        },
+        {
+            pattern: /^Editing\s+(.+)$/i,
+            replace: (match, target) => `正在编辑 ${target}`
+        },
+        {
+            pattern: /^Running\s+(.+)$/i,
+            replace: (match, target) => `正在运行 ${target}`
+        },
+        {
+            pattern: /^Open\s+([^\s]+\.(?:png|jpe?g|gif|webp|svg|pdf|mp4))$/i,
+            replace: (match, file) => `打开 ${file}`
+        },
+        {
+            pattern: /^Remove\s+([^\s]+\.(?:png|jpe?g|gif|webp|svg|pdf|mp4))$/i,
+            replace: (match, file) => `移除 ${file}`
+        },
+        {
+            pattern: /^Send Message\s+(Enter|Ctrl\+Enter|Cmd\+Enter)$/i,
+            replace: (match, key) => `发送消息 (${key})`
         }
     ];
 
@@ -1127,8 +1300,9 @@
         if (
             normalized.length >= 2 &&
             normalized.length <= 120 &&
-            !/[\u4e00-\u9fff]/.test(normalized) &&
-            !/\S+@\S+\.\S+/.test(normalized)
+            !/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]/.test(normalized) &&
+            !/\S+@\S+\.\S+/.test(normalized) &&
+            !/^(?:Ctrl|Alt|Shift|Cmd|Meta)(?:\+[^\s]+)+$/i.test(normalized)
         ) {
             missedTerms.add(normalized);
         }
