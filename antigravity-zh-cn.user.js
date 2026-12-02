@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Antigravity 界面汉化
 // @namespace    https://antigravity.google.com/
-// @version      1.6.1
+// @version      1.6.2
 // @description  将 Antigravity 网页端（含远程控制 iframe）界面即时翻译为简体中文，纯本地词典无网络请求
 // @homepageURL  https://github.com/ypwhs/antigravity-zh-cn
 // @supportURL   https://github.com/ypwhs/antigravity-zh-cn/issues
@@ -422,6 +422,7 @@
         'claude and gpt models': 'Claude 与 GPT 模型',
         'weekly limit remaining': '本周剩余配额',
         'five hour limit remaining': '5 小时剩余配额',
+        'daily limit remaining': '每日剩余配额',
         'model quota': '模型配额',
         'no quota information available.': '暂无配额信息。',
         'refresh quota and credits data': '刷新配额与额度数据',
@@ -3551,6 +3552,8 @@
     function translateDuration(text) {
         return text
             .replace(/,\s*/g, ' ')
+            .replace(/\bless than (?:a|1) minute\b/gi, '不到 1 分钟')
+            .replace(/<1m\b/gi, '不到 1 分钟')
             .replace(/\b(\d+)\s+days?\b/gi, '$1 天')
             .replace(/\b(\d+)\s+hours?\b/gi, '$1 小时')
             .replace(/\b(\d+)\s+minutes?\b/gi, '$1 分钟')
@@ -3558,8 +3561,42 @@
             .replace(/\b(\d+)\s+weeks?\b/gi, '$1 周')
             .replace(/\b(\d+)\s+months?\b/gi, '$1 个月')
             .replace(/\b(\d+)\s+years?\b/gi, '$1 年')
+            .replace(/\b(\d+)d\b/gi, '$1 天')
+            .replace(/\b(\d+)h\b/gi, '$1 小时')
+            .replace(/\b(\d+)m\b/gi, '$1 分钟')
+            .replace(/\b(\d+)s\b/gi, '$1 秒')
             .replace(/\s+/g, ' ')
             .trim();
+    }
+
+    function translateQuotaWindow(raw, leadingSpace = false) {
+        const lower = String(raw || '').trim().toLowerCase();
+        let label = raw;
+        if (lower === 'weekly') {
+            label = '本周';
+        } else if (lower === 'daily') {
+            label = '每日';
+        } else if (lower === '5-hour' || lower === 'five-hour' || lower === 'five hour') {
+            label = '5 小时';
+        } else {
+            const match = lower.match(/^(\d+)(?:-hour|h|-day|d|-minute|m|-second|s)$/);
+            if (match) {
+                const n = match[1];
+                if (lower.endsWith('hour') || lower.endsWith('h')) {
+                    label = `${n} 小时`;
+                } else if (lower.endsWith('day') || lower.endsWith('d')) {
+                    label = `${n} 天`;
+                } else if (lower.endsWith('minute') || lower.endsWith('m')) {
+                    label = `${n} 分钟`;
+                } else if (lower.endsWith('second') || lower.endsWith('s')) {
+                    label = `${n} 秒`;
+                }
+            }
+        }
+        if (leadingSpace && /^\d/.test(label)) {
+            return ` ${label}`;
+        }
+        return label;
     }
 
     const REGEX_RULES = [
@@ -3584,12 +3621,48 @@
             replace: (match, plan) => `当前套餐：${plan}`
         },
         {
-            pattern: /^You have used some of your weekly limit,\s*it will fully refresh in (.+)\.$/i,
-            replace: (match, dur) => `已使用部分本周配额，将在 ${translateDuration(dur)} 后完全刷新。`
+            pattern: /^You have used some of your (weekly|daily|\d+-hour|five[- ]hour) limit,\s*it will (fully )?refresh in (.+?)\.$/i,
+            replace: (match, win, fully, dur) => `已使用部分${translateQuotaWindow(win, true)}配额，将在 ${translateDuration(dur)} 后${fully ? '完全' : ''}刷新。`
         },
         {
-            pattern: /^You have used some of your 5-hour limit,\s*it will fully refresh in (.+)\.$/i,
-            replace: (match, dur) => `已使用部分 5 小时配额，将在 ${translateDuration(dur)} 后完全刷新。`
+            pattern: /^You have hit your (weekly|daily|\d+-hour|five[- ]hour) limit,\s*it (?:will (?:fully )?refresh|refreshes) in (.+?)\.\s*If on a supported paid plan,\s*you can use AI credits in the interim or upgrade to a higher tier\.$/i,
+            replace: (match, win, dur) => `已达到${translateQuotaWindow(win, true)}配额上限，将在 ${translateDuration(dur)} 后刷新。若为受支持的付费套餐，期间可使用 AI 额度或升级至更高套餐。`
+        },
+        {
+            pattern: /^You have hit your (weekly|daily|\d+-hour|five[- ]hour) limit,\s*it (?:will (?:fully )?refresh|refreshes) in (.+?)\.\s*If on a supported paid plan,\s*you can use AI credits in the interim\.$/i,
+            replace: (match, win, dur) => `已达到${translateQuotaWindow(win, true)}配额上限，将在 ${translateDuration(dur)} 后刷新。若为受支持的付费套餐，期间可使用 AI 额度。`
+        },
+        {
+            pattern: /^You have hit your (weekly|daily|\d+-hour|five[- ]hour) limit,\s*the (weekly|daily|\d+-hour|five[- ]hour) limit does not currently apply\.\s*Your (weekly|daily|\d+-hour|five[- ]hour) limit will (?:fully )?refresh in (.+?)\.$/i,
+            replace: (match, hitWin, otherWin, refreshWin, dur) => `已达到${translateQuotaWindow(hitWin, true)}配额上限，${translateQuotaWindow(otherWin, false)}配额暂不适用。你的${translateQuotaWindow(refreshWin, true)}配额将在 ${translateDuration(dur)} 后完全刷新。`
+        },
+        {
+            pattern: /^You have hit your (weekly|daily|\d+-hour|five[- ]hour) limit,\s*the (weekly|daily|\d+-hour|five[- ]hour) limit does not currently apply\.$/i,
+            replace: (match, hitWin, otherWin) => `已达到${translateQuotaWindow(hitWin, true)}配额上限，${translateQuotaWindow(otherWin, false)}配额暂不适用。`
+        },
+        {
+            pattern: /^You have hit your (weekly|daily|\d+-hour|five[- ]hour) limit,\s*it (?:will (?:fully )?refresh|refreshes) in (.+?)\.$/i,
+            replace: (match, win, dur) => `已达到${translateQuotaWindow(win, true)}配额上限，将在 ${translateDuration(dur)} 后刷新。`
+        },
+        {
+            pattern: /^You (?:have not|haven't) used any of your (weekly|daily|\d+-hour|five[- ]hour) limit\.?$/i,
+            replace: (match, win) => `尚未使用${translateQuotaWindow(win, true)}配额。`
+        },
+        {
+            pattern: /^You have used all of your (weekly|daily|\d+-hour|five[- ]hour) limit,\s*it (?:will (?:fully )?refresh|refreshes) in (.+?)\.$/i,
+            replace: (match, win, dur) => `已用完${translateQuotaWindow(win, true)}配额，将在 ${translateDuration(dur)} 后刷新。`
+        },
+        {
+            pattern: /^(Daily|Weekly|\d+[smhd])\s+limit,\s*resets in (.+)$/i,
+            replace: (match, win, dur) => `${translateQuotaWindow(win, false)}限额，${translateDuration(dur)}后重置`
+        },
+        {
+            pattern: /^(\d+[smhd])\s+limit$/i,
+            replace: (match, win) => `${translateQuotaWindow(win, false)}限额`
+        },
+        {
+            pattern: /^Resets in (.+)$/i,
+            replace: (match, dur) => `${translateDuration(dur)}后重置`
         },
         {
             pattern: /^Project:\s*(.+)$/i,
